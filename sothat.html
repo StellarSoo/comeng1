@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>So~ That 구문 마스터 (라벤더 에디션)</title>
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Noto Sans KR 폰트 사용 설정 */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #F9F7FF; /* 아주 연한 라벤더 배경 */
+        }
+        /* 라벤더 테마에 맞춘 Tailwind 설정 재정의 */
+        .card {
+            /* 더 부드럽고 라벤더빛이 도는 그림자 */
+            box-shadow: 0 10px 30px -5px rgba(214, 188, 250, 0.7), 0 5px 10px -2px rgba(0, 0, 0, 0.05); 
+            transition: transform 0.3s ease;
+        }
+        .option-button {
+            transition: all 0.2s ease;
+        }
+        .option-button:hover {
+            transform: translateY(-3px) scale(1.02); /* 더 눈에 띄게 팝업 */
+            box-shadow: 0 6px 10px -2px rgba(169, 147, 245, 0.6); /* 짙은 라벤더 그림자 */
+        }
+        /* 퀴즈 정답/오답 표시 애니메이션 */
+        @keyframes bounce-in {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+        .feedback-message {
+            animation: bounce-in 0.4s ease-out;
+        }
+        .star-icon {
+            display: inline-block;
+            margin-right: 8px;
+            color: #D6BCFA; /* 소프트 라벤더 별 아이콘 */
+        }
+        .grammar-box {
+            background-color: #F3F0FF; /* 연한 라벤더 배경 */
+            border-left: 5px solid #A993F5; /* 짙은 라벤더 포인트 */
+            border-radius: 12px;
+        }
+        .header-border {
+            border-bottom: 2px dashed #D6BCFA;
+        }
+    </style>
+    <script>
+        // Tailwind Config for custom colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-purple': '#D6BCFA', /* 소프트 라벤더 */
+                        'secondary-dark-purple': '#A993F5', /* 짙은 라벤더 */
+                        'light-bg': '#FEFCE8', /* 부드러운 크림색 */
+                        'correct-green': '#A7F3D0', /* 민트색 */
+                        'incorrect-red': '#FECACA', /* 연한 빨강 */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="p-4 flex items-center justify-center min-h-screen">
+
+    <!-- 메인 컨테이너 -->
+    <div id="app" class="w-full max-w-4xl space-y-8">
+        
+        <header class="text-center py-6 bg-white rounded-xl shadow-lg header-border">
+            <h1 class="text-3xl font-extrabold text-gray-800 flex items-center justify-center">
+                <span class="star-icon">💜</span> So~ That 구문 마스터 <span class="star-icon">✨</span>
+            </h1>
+            <p class="text-lg text-gray-500 mt-2">✨ So... that 구문 완벽 이해하고 바꿔쓰기 연습하기! ✨</p>
+        </header>
+
+        <!-- 학습 설명 카드 -->
+        <section id="explanation" class="card bg-white p-6 rounded-2xl border-2 border-primary-purple/50">
+            <h2 class="text-2xl font-bold text-secondary-dark-purple mb-4 flex items-center">
+                <span class="star-icon">🌟</span> 핵심 문법 정리: So~ That
+            </h2>
+            <div class="space-y-6 text-gray-700">
+                
+                <!-- 기본 형태 -->
+                <div class="grammar-box p-4">
+                    <span class="font-bold text-xl text-secondary-dark-purple">기본 형태:</span>
+                    <!-- 글자 크기: 2xl, 굵기: Extrabold로 상향 -->
+                    <p class="mt-2 text-2xl font-extrabold font-mono p-2 bg-white rounded-lg border border-gray-200 shadow-inner">
+                        <span class="text-secondary-dark-purple">So</span> <span class="text-red-500">형용사/부사</span> <span class="text-secondary-dark-purple">that</span> <span class="text-blue-500">주어 + 동사</span>
+                    </p>
+                    <!-- 의미 설명 글자 크기: lg로 상향 -->
+                    <p class="mt-2 text-lg"><span class="font-bold">의미:</span> 너무 <span class="text-red-500">...해서</span> <span class="text-blue-500">~하다</span></p>
+                    <p class="mt-2 italic text-sm text-gray-500">예시: She was <span class="font-bold">so</span> tired <span class="font-bold">that</span> she fell asleep immediately.</p>
+                </div>
+                
+                <!-- 바꿔쓰기 형태 (Too~to) -->
+                <div class="grammar-box p-4 border-l-4 border-red-400">
+                    <!-- 제목 글자 크기: 2xl, 굵기: Extrabold로 상향 -->
+                    <span class="font-extrabold text-2xl text-red-500">✨ 중요한 바꿔쓰기! (Too~To 구문)</span>
+                    
+                    <!-- So~that cannot 글자 크기: xl, 굵기: Extrabold로 상향 -->
+                    <div class="mt-2 text-xl font-extrabold font-mono p-2 bg-white rounded-lg border border-gray-200 shadow-inner">
+                        So <span class="text-red-500">형용사</span> that <span class="text-blue-500">주어 + cannot</span>
+                    </div>
+                    
+                    <p class="text-center text-2xl font-extrabold text-gray-800 my-3">
+                        = (바꿔쓰면)
+                    </p>
+                    
+                    <!-- Too~to 글자 크기: xl, 굵기: Extrabold로 상향 -->
+                    <div class="text-xl font-extrabold font-mono p-2 bg-white rounded-lg border border-gray-200 shadow-inner">
+                        <span class="text-red-500">Too</span> <span class="text-red-500">형용사</span> <span class="text-red-500">to-v</span>
+                    </div>
+                    
+                    <!-- 의미 설명 글자 크기: lg로 상향 -->
+                    <p class="mt-2 text-lg"><span class="font-bold">의미:</span> 너무 <span class="text-red-500">...해서</span> <span class="text-blue-500">~할 수 없다</span></p>
+                    <p class="mt-2 italic text-sm text-gray-500">예시: The coffee was <span class="font-bold">too</span> hot <span class="font-bold">to</span> drink.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 퀴즈 섹션 -->
+        <section id="quiz-area" class="card bg-white p-8 rounded-2xl space-y-6">
+            <h2 class="text-2xl font-bold text-gray-800 border-b pb-2 flex items-center"><span class="star-icon">📝</span> 실생활 퀴즈 (총 4문제)</h2>
+            
+            <!-- 퀴즈 진행 상황 표시 -->
+            <p id="question-counter" class="text-lg text-secondary-dark-purple font-medium">1/4</p> 
+            
+            <!-- 문제 내용 -->
+            <div class="bg-light-bg p-6 rounded-2xl border-2 border-primary-purple/50">
+                <p id="context" class="text-base italic text-gray-500 mb-3"></p>
+                <p id="question-text" class="text-xl font-semibold text-gray-900"></p>
+            </div>
+
+            <!-- 선택지 버튼 컨테이너 -->
+            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 옵션 버튼들이 여기에 동적으로 삽입됩니다. -->
+            </div>
+
+            <!-- 피드백 및 설명 영역 -->
+            <div id="feedback-area" class="min-h-[100px] space-y-3 pt-4 border-t border-gray-100 hidden">
+                <p id="feedback-message" class="text-xl font-bold feedback-message"></p>
+                <div id="explanation-box" class="p-3 bg-light-bg rounded-xl text-gray-700 border-l-4 border-yellow-400">
+                    <span class="font-bold text-yellow-700">💡 설명:</span> <span id="explanation-text"></span>
+                </div>
+                <button id="next-button" onclick="nextQuestion()" class="mt-4 w-full py-3 px-6 bg-secondary-dark-purple text-white font-semibold rounded-xl shadow-md hover:bg-purple-500 transition duration-150" style="display: none;">
+                    다음 문제 →
+                </button>
+            </div>
+        </section>
+
+        <!-- 결과 요약 섹션 (숨겨짐) -->
+        <section id="results-area" class="card bg-white p-8 rounded-2xl text-center space-y-6 hidden">
+            <h2 class="text-3xl font-bold text-secondary-dark-purple">퀴즈 완료! 🎉</h2>
+            <p id="final-score" class="text-4xl font-extrabold text-primary-purple"></p>
+            <p id="score-comment" class="text-lg text-gray-600"></p>
+            <button onclick="startQuiz()" class="py-3 px-8 bg-secondary-dark-purple text-white font-semibold rounded-xl shadow-md hover:bg-purple-500 transition duration-150">
+                퀴즈 다시 시작하기
+            </button>
+        </section>
+
+    </div>
+
+    <script>
+        // 퀴즈 데이터 (총 4문제)
+        const quizData = [
+            // 1. 바꿔쓰기 문제 (주어 동일) - [[...]]로 밑줄 긋고 싶은 부분을 마킹
+            {
+                context: "Context: 시험 점수가 너무 낮아서 엄마한테 말할 수 없었어. (So~that cannot을 Too~to로 바꿔 쓰시오. 주어가 '나'로 동일함)",
+                sentence: "My test score was [[so low that I could not tell my mother]]. ➡️ (바꿔쓰면?)",
+                options: [
+                    "Too low to tell my mother.", 
+                    "Too low for me to tell my mother.", 
+                    "Too low so that I can't tell my mother."
+                ],
+                answer: "Too low to tell my mother.",
+                explanation_kr: "'So~that cannot'은 'Too~to'로 바꿀 수 있습니다. 주절(My test score)과 종속절(I)의 행위자(말하는 사람)가 다르지만, 'to-v'의 의미상 주어를 생략할 수 있어 가장 간결한 표현이 정답입니다."
+            },
+            // 2. 바꿔쓰기 문제 (의미상 주어 필요) - [[...]]로 밑줄 긋고 싶은 부분을 마킹
+            {
+                context: "Context: 그 가방이 너무 무거워서 내가 들 수 없었어. (So~that cannot을 Too~to로 바꿔 쓰시오. 가방(주어)과 드는 행위자(나)가 다름)",
+                sentence: "The bag was [[so heavy that I could not lift it]]. ➡️ (바꿔쓰면?)",
+                options: [
+                    "Too heavy to lift it.", 
+                    "Too heavy for me to lift.", 
+                    "Too heavy so that I could not lift."
+                ],
+                answer: "Too heavy for me to lift.",
+                explanation_kr: "'The bag'이 주어이고 'I'가 드는 행위자이므로, 'Too~to' 구문에서 행위자 'me'를 'for'를 써서 명확하게 밝혀주는 것이 가장 정확한 표현입니다. (for + 목적격 = to-v의 의미상 주어)"
+            },
+            // 3. 객관식 문제 (부사 선택)
+            {
+                context: "Context: 그 가수가 너무나 아름답게 노래해서 모든 사람이 눈물을 흘렸다.",
+                sentence: "The singer sang ____ beautifully that everyone shed tears.",
+                options: ["such", "so", "very"],
+                answer: "so",
+                explanation_kr: "'so'는 형용사/부사를 꾸미고 'that'과 함께 결과를 나타냅니다. 여기서는 부사 'beautifully'를 꾸미므로 'so'가 정답입니다."
+            },
+            // 4. 객관식 문제 (형용사 선택)
+            {
+                context: "Context: 그 문제는 너무 어려워서 학생들 중 누구도 풀 수 없었다.",
+                sentence: "The problem was ____ difficult that none of the students could solve it.",
+                options: ["such", "too", "so"],
+                answer: "so",
+                explanation_kr: "형용사 'difficult'를 꾸미고 뒤에 'that 절'이 결과를 나타내므로 'so'가 정답입니다. 'too'는 부정적인 의미로 '너무 ~해서 ~할 수 없다'는 뜻을 내포하지만, 뒤에 'that 절' 대신 'to-v'가 와야 합니다."
+            }
+        ];
+
+        // 전역 상태 변수
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+        
+        // DOM 요소 참조
+        const questionCounter = document.getElementById('question-counter');
+        const contextEl = document.getElementById('context');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackArea = document.getElementById('feedback-area');
+        const feedbackMessage = document.getElementById('feedback-message');
+        const explanationText = document.getElementById('explanation-text');
+        const nextButton = document.getElementById('next-button');
+        const resultsArea = document.getElementById('results-area');
+        const quizArea = document.getElementById('quiz-area');
+        const finalScore = document.getElementById('final-score');
+        const scoreComment = document.getElementById('score-comment');
+        
+        /**
+         * 퀴즈를 시작하거나 재시작합니다.
+         */
+        function startQuiz() {
+            // 상태 초기화
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = false;
+
+            // UI 상태 변경
+            resultsArea.classList.add('hidden');
+            quizArea.classList.remove('hidden');
+            feedbackArea.classList.add('hidden');
+            
+            // 첫 번째 문제 로드
+            loadQuestion();
+        }
+
+        /**
+         * 다음 문제를 로드하거나 결과를 표시합니다.
+         */
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                answered = false;
+                feedbackArea.classList.add('hidden');
+                nextButton.style.display = 'none';
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /**
+         * 현재 인덱스의 문제를 UI에 로드합니다.
+         */
+        function loadQuestion() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            // 문제 번호 업데이트: quizData.length를 사용하여 총 문제 수 자동 반영
+            questionCounter.textContent = `${currentQuestionIndex + 1}/${quizData.length}`;
+            
+            // 지문 업데이트
+            contextEl.textContent = currentQuestion.context;
+            
+            // 질문 텍스트 업데이트 로직 통합
+            let htmlContent = currentQuestion.sentence;
+            
+            // 1. 바꿔쓰기 문제의 대상 구문 (ex: [[so low that I could not tell my mother]])을 빨간색, 굵게, 밑줄 처리
+            // 정규 표현식을 사용하여 [[...]] 내부의 텍스트를 찾아 스타일을 적용합니다.
+            htmlContent = htmlContent.replace(
+                /\[\[(.*?)\]\]/g, 
+                '<span class="text-red-500 font-extrabold underline">$1</span>'
+            );
+            
+            // 2. 객관식 문제의 빈칸 (____)을 보라색, 굵게, 밑줄 처리
+            htmlContent = htmlContent.replace(
+                '____', 
+                '<span class="text-secondary-dark-purple font-extrabold underline">____</span>'
+            );
+            
+            // 3. "➡️ (바꿔쓰면?)" 프롬프트 스타일링
+            htmlContent = htmlContent.replace(
+                '➡️ (바꿔쓰면?)',
+                '<span class="text-red-500 font-extrabold"> ➡️ (바꿔쓰면?)</span>'
+            );
+            
+            questionText.innerHTML = htmlContent;
+            
+            // 선택지 버튼 생성 및 이벤트 리스너 부착
+            optionsContainer.innerHTML = '';
+            // 옵션 버튼의 개수에 따라 그리드 레이아웃을 조정합니다.
+            optionsContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-4'; 
+
+            currentQuestion.options.forEach(option => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                // 버튼 스타일 적용
+                button.className = 'option-button py-4 px-4 rounded-xl border-2 border-primary-purple bg-white text-secondary-dark-purple font-semibold shadow-sm hover:bg-light-bg disabled:opacity-70 disabled:cursor-not-allowed text-base md:text-lg text-left';
+                button.onclick = () => checkAnswer(option, button);
+                button.id = `option-${option.replace(/\s/g, '-')}`; // 고유 ID 부여
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        /**
+         * 사용자가 선택한 답을 확인하고 피드백을 표시합니다.
+         * @param {string} selectedOption - 사용자가 선택한 옵션 텍스트
+         * @param {HTMLElement} clickedButton - 클릭된 버튼 요소
+         */
+        function checkAnswer(selectedOption, clickedButton) {
+            if (answered) return; // 이미 답을 선택했으면 무시
+            answered = true;
+
+            const currentQuestion = quizData[currentQuestionIndex];
+            const isCorrect = selectedOption === currentQuestion.answer;
+            
+            // 모든 버튼 비활성화
+            Array.from(optionsContainer.children).forEach(btn => btn.disabled = true);
+
+            // 피드백 메시지 및 스타일 설정
+            feedbackArea.classList.remove('hidden');
+            
+            if (isCorrect) {
+                score++;
+                feedbackMessage.textContent = "✅ 짝짝짝! 정답이에요! (Great job!)";
+                feedbackMessage.className = 'text-xl font-bold text-correct-green feedback-message';
+                clickedButton.classList.remove('bg-white', 'border-primary-purple', 'text-secondary-dark-purple');
+                // 정답은 부드러운 민트색 배경
+                clickedButton.classList.add('bg-correct-green', 'text-gray-800', 'border-correct-green', 'ring-4', 'ring-green-300/50');
+            } else {
+                feedbackMessage.textContent = "❌ 아쉽지만 오답이에요. (Keep trying!)";
+                feedbackMessage.className = 'text-xl font-bold text-incorrect-red feedback-message';
+                
+                // 오답 버튼 스타일 적용 (연한 빨강 배경)
+                clickedButton.classList.remove('bg-white', 'border-primary-purple', 'text-secondary-dark-purple');
+                clickedButton.classList.add('bg-incorrect-red', 'text-gray-800', 'border-incorrect-red');
+                
+                // 정답 버튼 하이라이트 (짙은 라벤더 배경, 흰색 텍스트)
+                const correctAnswerButton = document.getElementById(`option-${currentQuestion.answer.replace(/\s/g, '-')}`);
+                if (correctAnswerButton) {
+                    correctAnswerButton.classList.remove('bg-white', 'text-secondary-dark-purple', 'shadow-sm');
+                    correctAnswerButton.classList.add('bg-secondary-dark-purple', 'text-white', 'font-extrabold', 'border-secondary-dark-purple', 'ring-2', 'ring-purple-400');
+                }
+            }
+
+            // 설명 표시
+            explanationText.textContent = currentQuestion.explanation_kr;
+            
+            // 다음 버튼 표시
+            nextButton.style.display = 'block';
+        }
+
+        /**
+         * 퀴즈 결과를 계산하고 표시합니다.
+         */
+        function showResults() {
+            quizArea.classList.add('hidden');
+            resultsArea.classList.remove('hidden');
+            
+            const totalQuestions = quizData.length;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            
+            finalScore.textContent = `${score} / ${totalQuestions} (${percentage}%)`;
+
+            let comment = "";
+            if (percentage === 100) {
+                comment = "완벽해요! So~ That 구문 마스터 등극! ✨ 정말 잘했어요! 이제 다시 도전해 볼까요?";
+            } else if (percentage >= 75) {
+                comment = "훌륭해요! 거의 다 맞췄어요! 헷갈리는 문제만 다시 한번 복습해 봅시다! 📚";
+            } else {
+                comment = "괜찮아요! 핵심 문법 정리 부분을 다시 꼼꼼히 읽어보고 다시 도전해 봐요! 💪";
+            }
+            scoreComment.textContent = comment;
+        }
+
+        // 페이지 로드 시 퀴즈 시작
+        window.onload = startQuiz;
+    </script>
+
+</body>
+</html>
